@@ -29,32 +29,37 @@
   .menubar nav { display:flex; gap:16px; color:var(--muted); }
   .menubar nav a { text-decoration:none; } .menubar nav a:hover { color:var(--ink); }
   .menubar .sp { flex:1; }
-  .lang { border:0; background:none; font:inherit; font-family:var(--f); color:var(--muted); cursor:pointer; padding:4px 6px; border-radius:6px; }
+  .lang { border:0; background:none; font:inherit; font-family:var(--f); color:var(--muted); cursor:pointer; padding:6px 10px; min-height:36px; border-radius:8px; }
   .lang:hover { background:rgba(0,0,0,.05); color:var(--ink); }
   .cta { display:inline-flex; align-items:center; gap:7px; padding:7px 14px; border-radius:999px; font-weight:650; text-decoration:none; color:#fff;
     background:linear-gradient(180deg, var(--hot1), var(--hot2) 55%, var(--hot3)); box-shadow:0 4px 14px rgba(238,83,32,.32), inset 0 1px 0 rgba(255,255,255,.35); }
   .cta svg.i { width:16px; height:16px; }
 
   .icons { position:absolute; inset:64px 0 110px 0; }
-  .file { position:absolute; width:92px; padding:8px 4px 6px; border-radius:12px; text-align:center; cursor:grab; touch-action:none; outline:none;
-    transition:background .15s, transform .32s cubic-bezier(.34,1.4,.64,1), opacity .2s; }
-  .file:hover, .file:focus-visible { background:rgba(255,255,255,.55); }
+  .file { position:absolute; left:0; top:0; width:92px; padding:8px 4px 6px; border-radius:14px; text-align:center; cursor:grab; touch-action:none; outline:none;
+    transition:background-color .15s, opacity .2s; }
+  .file:hover { background:rgba(255,255,255,.55); }
+  .file:focus-visible { background:rgba(255,255,255,.7); box-shadow:0 0 0 3px rgba(238,83,32,.5); }
+  .file .thumb { transition:scale .12s ease-out; }
+  .file:active .thumb { scale:.95; } /* feedback on press, before any drag */
   .file.sel { background:rgba(238,83,32,.10); box-shadow:inset 0 0 0 1px rgba(238,83,32,.35); }
   .file.lift { opacity:.35; }
-  .file.new { animation:pop .5s cubic-bezier(.34,1.6,.64,1); }
-  @keyframes pop { from { transform:scale(.4); opacity:0; } }
+  .file.new { animation:pop .32s cubic-bezier(.2,.9,.3,1.2); }
+  @keyframes pop { from { scale:.5; opacity:0; } }
   .thumb { width:58px; height:66px; margin:0 auto 6px; position:relative; display:grid; place-items:center; }
   .thumb img { max-width:62px; max-height:62px; border-radius:6px; border:2px solid #fff; box-shadow:0 4px 14px rgba(0,0,0,.18); }
   .doc { width:50px; height:64px; border-radius:7px; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,.14); position:relative; overflow:hidden; }
   .doc::before { content:''; position:absolute; right:0; top:0; border-width:0 13px 13px 0; border-style:solid; border-color:#eef0f5 #eef0f5 #dfe1e8 #dfe1e8; }
   .doc b { position:absolute; left:0; right:0; bottom:9px; font:800 10px/1 var(--f); letter-spacing:.04em; }
   .doc i { position:absolute; left:9px; right:9px; height:3px; border-radius:2px; background:#ececf1; }
-  .name { font-size:12px; font-weight:600; line-height:1.25; word-break:break-word; text-shadow:0 1px 0 rgba(255,255,255,.8); }
+  .name { font-size:12.5px; letter-spacing:.005em; font-weight:600; line-height:1.25; word-break:break-word; text-shadow:0 1px 0 rgba(255,255,255,.8); }
   .tag { display:inline-block; margin-top:3px; font-size:9.5px; font-weight:700; letter-spacing:.06em; color:var(--accent); }
 
   .ghost { position:fixed; left:0; top:0; z-index:60; pointer-events:none; will-change:transform; transition:opacity .15s; }
-  .ghost { transition:opacity .15s, scale .2s; }
-  .wheeling .ghost { opacity:.55 !important; scale:.62; }
+  .ghost { width:92px; transition:opacity .15s; }
+  .ghost .file { transition:scale .2s ease-out; }
+  .wheeling .ghost { opacity:.55 !important; }
+  .wheeling .ghost .file { scale:.62; }
   .ghost .file { position:static; cursor:grabbing; background:none; }
   .ghost .thumb { transform:rotate(-4deg) scale(1.06); filter:drop-shadow(0 14px 22px rgba(0,0,0,.22)); }
 
@@ -88,9 +93,12 @@
   .shiftkey.down { background:var(--accent); color:#fff; transform:scale(.96); }
 
   /* ---------- the wheel (same geometry family as the app: white, orange when chosen) ---------- */
-  #wheel { position:fixed; left:0; top:0; z-index:50; pointer-events:none; visibility:hidden; opacity:0; transform-origin:50% 50%; }
+  #wheel { position:fixed; left:0; top:0; z-index:50; pointer-events:none; visibility:hidden; transform-origin:50% 50%; }
+  /* real frosted glass behind the slices (blurs whatever is under the wheel) */
+  #wheel .glass { position:absolute; left:84px; top:84px; width:372px; height:372px; border-radius:50%;
+    background:rgba(255,255,255,.38); backdrop-filter:blur(22px) saturate(1.7); -webkit-backdrop-filter:blur(22px) saturate(1.7); box-shadow:inset 0 1px 0 rgba(255,255,255,.9); }
   #wheel > svg { position:absolute; inset:0; overflow:visible; }
-  #wheel .disc { fill:rgba(255,255,255,.62); stroke:rgba(0,0,0,.05); }
+  #wheel .disc { fill:rgba(255,255,255,.3); stroke:rgba(0,0,0,.05); }
   .seg { fill:url(#segfill); stroke:url(#segfill); stroke-width:10; stroke-linejoin:round; transition:fill .16s, stroke .16s; }
   .sg { transition:transform .38s cubic-bezier(.34,1.5,.64,1), opacity .2s; }
   .sg.hot { transform:translate(var(--dx), var(--dy)); }
@@ -127,7 +135,7 @@
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
   .card { padding:22px; border-radius:20px; background:#f6f6f8; }
   .card h3 { margin:12px 0 6px; font-size:17px; letter-spacing:-.01em; }
-  .card p { margin:0; color:var(--muted); font-size:14.5px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
   .card .ic { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:#fff; color:var(--accent); box-shadow:0 1px 3px rgba(0,0,0,.06); }
   .dl { margin-top:64px; padding:34px; border-radius:26px; background:linear-gradient(180deg,#fff,#f6f6f8); box-shadow:0 0 0 1px var(--line) inset; display:flex; flex-wrap:wrap; gap:24px; align-items:center; }
   .dl > div { flex:1 1 320px; } .dl h2 { font-size:30px; }
@@ -144,6 +152,15 @@
     .coach { bottom:96px; font-size:12px; } .coach span { padding:6px 8px; } .coach span:not(.on) em { display:none; }
     .dock div:nth-child(n+5) { display:none; }
   }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  @media (pointer: coarse) { .hero small { display:none !important; } }
+  .hero small { display:block; margin-top:14px; font-size:13px; color:var(--muted); }
+  a:focus-visible, button:focus-visible { outline:3px solid rgba(238,83,32,.55); outline-offset:2px; border-radius:8px; }
+  @media (prefers-reduced-transparency: reduce) {
+    .menubar, .coach, .dock, .toast { background:#fff; backdrop-filter:none; -webkit-backdrop-filter:none; }
+    #wheel .glass { background:#fff; backdrop-filter:none; -webkit-backdrop-filter:none; }
+  }
+  @media (prefers-contrast: more) { :root { --muted:#48484a; } .coach, .dock, .toast, .menubar { box-shadow:0 0 0 1.5px #1d1d1f; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
 </style>
 </head>
@@ -156,7 +173,7 @@
     <button class="lang" id="lang" aria-label="Language">EN</button>
     <a class="cta" href="#indir"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span data-t="Ücretsiz indir">Ücretsiz indir</span></a>
   </header>
-  <div class="hero"><h1 data-html="Sürükle.<br>Bas <span>Shift</span>.<br>Bırak.">Sürükle.<br>Bas <span>Shift</span>.<br>Bırak.</h1><p data-t="Soldaki bir dosyayı tut ve sürükle, sürüklerken Shift'e bas. Kendi dosyanı da bu sayfaya bırakabilirsin — hiçbir şey yüklenmez.">Soldaki bir dosyayı tut ve sürükle, sürüklerken Shift'e bas. Kendi dosyanı da bu sayfaya bırakabilirsin — hiçbir şey yüklenmez.</p></div>
+  <div class="hero"><h1 data-html="Sürükle.<br>Bas <span>Shift</span>.<br>Bırak.">Sürükle.<br>Bas <span>Shift</span>.<br>Bırak.</h1><p data-t="Soldaki bir dosyayı tut ve sürükle, sürüklerken Shift'e bas. Kendi dosyanı da bu sayfaya bırakabilirsin — hiçbir şey yüklenmez.">Soldaki bir dosyayı tut ve sürükle, sürüklerken Shift'e bas. Kendi dosyanı da bu sayfaya bırakabilirsin — hiçbir şey yüklenmez.</p><small data-t="Klavyeyle: dosyayı Tab ile seç, Shift'e dokun, oklarla seç, Enter.">Klavyeyle: dosyayı Tab ile seç, Shift'e dokun, oklarla seç, Enter.</small></div>
   <div class="icons" id="icons"></div>
   <div class="coach" id="coach" aria-live="polite">
     <span class="on"><b>1</b><em data-t="Bir dosyayı tut, sürükle">Bir dosyayı tut, sürükle</em></span>
@@ -173,7 +190,8 @@
   <button class="shiftkey" id="shiftkey" aria-label="Shift"><big>⇧</big>Shift</button>
   <div id="wheel" aria-hidden="true"></div>
 </section>
-<div class="toasts" id="toasts"></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div class="sr" id="sr" aria-live="polite"></div>
 
 <main id="nasil">
   <h2 data-t="Sürükle. Shift. Bırak.">Sürükle. Shift. Bırak.</h2>
@@ -202,7 +220,9 @@ let LANG = (localStorage.getItem('ds-lang') || (navigator.language || 'tr').slic
 const EN = {
   'Sürükle.<br>Bas <span>Shift</span>.<br>Bırak.': 'Drag.<br>Press <span>Shift</span>.<br>Drop.',
   "Soldaki bir dosyayı tut ve sürükle, sürüklerken Shift'e bas. Kendi dosyanı da bu sayfaya bırakabilirsin — hiçbir şey yüklenmez.": 'Grab a file on the left and drag it, then press Shift while dragging. You can drop your own files on this page too — nothing is uploaded.',
-  'Nasıl çalışır': 'How it works', 'İndir': 'Download', 'Ücretsiz indir': 'Free download', 'Bir dosyayı tut, sürükle': 'Grab a file, drag it',
+  'Nasıl çalışır': 'How it works',
+  "Klavyeyle: dosyayı Tab ile seç, Shift'e dokun, oklarla seç, Enter.": 'Keyboard: Tab to a file, tap Shift, use the arrows, Enter.',
+  "sürükle ya da Shift'e dokun": 'drag it, or tap Shift', 'İndir': 'Download', 'Ücretsiz indir': 'Free download', 'Bir dosyayı tut, sürükle': 'Grab a file, drag it',
   "<kbd>Shift</kbd>'e bas": 'Press <kbd>Shift</kbd>', 'Bir dilime bırak': 'Drop on a slice', 'Sürükle. Shift. Bırak.': 'Drag. Shift. Drop.',
   "Drag + Shift arka planda durur. Explorer, Finder ya da dosya yöneticisinde bir dosyayı sürüklerken Shift'e bastığında imlecin altında bir çark açılır; bir dilime bırak, sonuç orijinalin yanına kaydedilir.":
     'Drag + Shift lives in the background. Press Shift while dragging a file in Explorer, Finder or your file manager and a wheel opens under the cursor; drop on a slice and the result is saved next to the original.',
@@ -248,39 +268,68 @@ const kindOf = name => { const e = name.split('.').pop().toLowerCase();
   return ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp', 'avif'].includes(e) ? 'image' : e === 'pdf' ? 'pdf' : ['txt', 'md', 'csv', 'json', 'log', 'html'].includes(e) ? 'text' : e === 'zip' ? 'zip' : 'other'; };
 const icons = document.getElementById('icons'), files = [];
 let seq = 0;
-function addFile({ name, blob = null, demo = false, near = null }) {
+function addFile({ name, blob = null, demo = false, near = null, from = null }) {
   const f = { id: ++seq, name, blob, demo, kind: kindOf(name), url: blob && kindOf(name) === 'image' ? URL.createObjectURL(blob) : null };
   const el = document.createElement('div');
   el.className = 'file'; el.tabIndex = 0; el.dataset.id = f.id;
+  el.setAttribute('role', 'button'); el.setAttribute('aria-label', `${name} — ${t("sürükle ya da Shift'e dokun")}`);
   const ext = name.split('.').pop().toUpperCase();
   const lines = '<i style="top:12px"></i><i style="top:19px;right:16px"></i><i style="top:26px"></i>';
   el.innerHTML = `<div class="thumb">${f.url ? `<img src="${f.url}" alt="" draggable="false">` : `<div class="doc">${lines}<b style="color:${COLORS[ext.toLowerCase()] || '#6e6e73'}">${ext}</b></div>`}</div>
     <div class="name"></div>${demo ? '<span class="tag">DEMO</span>' : ''}`;
   el.querySelector('.name').textContent = name;
   f.el = el; files.push(f);
-  place(f, near);
   icons.append(el);
+  place(f, near, from);
   if (near) { el.classList.add('new'); el.addEventListener('animationend', () => el.classList.remove('new'), { once: true }); }
   el.addEventListener('pointerdown', e => grab(e, f));
   el.addEventListener('dblclick', () => openFile(f));
-  el.addEventListener('keydown', e => { if (e.key === 'Enter') openFile(f); });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' && !W.open) openFile(f); });
   return f;
 }
+// ---------- springs (Apple-style damping ratio + response). Interruptible: a new target keeps the live value and velocity.
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+function spring(st, target, p) {
+  st.target = target; st.p = p;
+  if (RM.matches) { st.x = target; st.v = 0; cancelAnimationFrame(st.raf); st.raf = 0; p.onFrame(st.x); p.onRest?.(); return; }
+  if (st.raf) return;
+  let last = performance.now();
+  const tick = now => {
+    const dt = Math.min(.032, (now - last) / 1000); last = now;
+    const { response = .35, damping = 1, onFrame, onRest } = st.p;
+    const k = (2 * Math.PI / response) ** 2, c = 4 * Math.PI * damping / response;
+    st.v += (-k * (st.x - st.target) - c * st.v) * dt; st.x += st.v * dt;
+    if (Math.abs(st.v) < .01 && Math.abs(st.x - st.target) < .01) { st.x = st.target; st.v = 0; st.raf = 0; onFrame(st.x); onRest?.(); return; }
+    onFrame(st.x); st.raf = requestAnimationFrame(tick);
+  };
+  st.raf = requestAnimationFrame(tick);
+}
+const S = (x = 0) => ({ x, v: 0, raf: 0, target: x });
+const haptic = ms => { if (matchMedia('(pointer: coarse)').matches && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(ms); };
+
 // grid placement in columns from the top-left, like a desktop; results land in the next free cell near their source
 const CELL = { w: 104, h: 118 };
 function cells() { const r = icons.getBoundingClientRect(); return { cols: Math.max(1, Math.floor((r.width - 20) / CELL.w)), rows: Math.max(1, Math.floor((r.height - 10) / CELL.h)) }; }
-function place(f, near) {
+function place(f, near, from) {
   const { rows, cols } = cells(), used = new Set(files.filter(o => o !== f && o.cell != null).map(o => o.cell));
   let start = near?.cell ?? 0, c = start;
   for (let n = 0; n < rows * cols; n++) { c = (start + n) % (rows * cols); if (!used.has(c)) break; }
-  setCell(f, c);
+  setCell(f, c, from ? { from } : {});
 }
-function setCell(f, c) {
+const paint = f => { f.el.style.transform = `translate3d(${f.px.x}px, ${f.py.x}px, 0)`; };
+// Each icon has independent X and Y springs. "from" starts it somewhere else (where it was dropped)
+// with the hand's velocity, so the drag and the settle read as one motion.
+function setCell(f, c, { from, v, instant } = {}) {
   const { rows } = cells(); f.cell = c;
-  f.el.style.left = 20 + Math.floor(c / rows) * CELL.w + 'px';
-  f.el.style.top = 4 + (c % rows) * CELL.h + 'px';
+  const tx = 20 + Math.floor(c / rows) * CELL.w, ty = 4 + (c % rows) * CELL.h;
+  if (!f.px || instant) { f.px = S(tx); f.py = S(ty); return paint(f); }
+  if (from) { f.px.x = from.x; f.py.x = from.y; f.px.v = v?.x || 0; f.py.v = v?.y || 0; paint(f); }
+  const fast = Math.hypot(f.px.v, f.py.v) > 400; // only a thrown icon gets a little bounce
+  const p = { response: .38, damping: fast ? .8 : 1, onFrame: () => paint(f) };
+  spring(f.px, tx, p); spring(f.py, ty, p);
 }
-addEventListener('resize', () => files.forEach(f => setCell(f, f.cell)));
+let rz = 0;
+addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => files.forEach(f => setCell(f, f.cell, { instant: true }))); });
 function openFile(f) {
   if (f.demo || !f.blob) return toast(f.name, t('Demo — uygulamada gerçek dosya üretilir'));
   const a = document.createElement('a'); a.href = URL.createObjectURL(f.blob); a.download = f.name; a.click();
@@ -353,13 +402,14 @@ function render(def) {
     labels += `<div class="wl" data-i="${i}" style="left:${lx}px;top:${ly}px;--dx:${dx}px;--dy:${dy}px;${dense ? 'font-size:10px' : ''}">${ic(it.icon)}<span>${t(it.label)}${it.items ? ' ›' : ''}</span></div>`;
   });
   svg += '</svg>';
-  wheelEl.innerHTML = svg + labels + '<div class="wc"></div>';
+  wheelEl.innerHTML = '<div class="glass"></div>' + svg + labels + '<div class="wc"></div>';
   center(null);
 }
 function center(it) {
   const c = wheelEl.querySelector('.wc'), hasG = W.def.items.some(i => i.items);
   c.innerHTML = it ? `<b>${t(it.label)}</b>${it.items ? `<small>⇧ ${t('aç')}</small>` : ''}` : `<b>${t(W.def.title)}</b><small>${hasG ? '⇧ ' + t('daha fazlası') : t('bırak')}</small>`;
   c.classList.remove('pulse'); void c.offsetWidth; c.classList.add('pulse');
+  document.getElementById('sr').textContent = it ? t(it.label) + (it.items ? ' ›' : '') : t(W.def.title);
 }
 function expand(group) {
   if (W.sub?.group === group) return;
@@ -407,54 +457,68 @@ function setHover(x, y) {
   else if (h) wheelEl.querySelectorAll(`[data-i="${h.i}"]`).forEach(e => e.classList.add('hot'));
   center(it);
   clearTimeout(W.dwell);
-  if (it?.items) W.dwell = setTimeout(() => expand(it), 420); // rest on a group and it opens by itself
+  if (it?.items && !kbd) W.dwell = setTimeout(() => expand(it), 420); // rest on a group and it opens by itself
   coach(it && !it.items ? 3 : 2);
 }
-// open with a spring-ish scale; sized to ~62% of the shorter side of the screen, never larger than 1
+// The wheel opens on a spring from where the hand is (scale from its centre = the cursor) and is sized
+// to ~62% of the shorter side of the screen, never larger than 1. Re-opening mid-close just re-targets.
+const OPEN = S(0);
+function paintWheel(p) {
+  wheelEl.style.transform = `scale(${W.z * (RM.matches ? 1 : .82 + .18 * p)})`;
+  const o = Math.min(1, Math.max(0, p * 1.8));
+  wheelEl.style.opacity = o >= 1 ? '' : o; // opacity only while moving: at rest the glass can blur what is behind
+  wheelEl.style.visibility = p < .01 && !W.open ? 'hidden' : 'visible';
+}
 function openWheel(x, y, kind) {
   W.z = Math.min(1, Math.max(.58, Math.min(innerWidth, innerHeight) * .62 / (2 * (RS2 + 10))));
   W.cx = x; W.cy = y; W.open = true; W.hoverKey = undefined;
   render(WHEELS[kind] || WHEELS.other);
   wheelEl.style.left = x - C + 'px'; wheelEl.style.top = y - C + 'px';
-  wheelEl.style.visibility = 'visible'; document.body.classList.add('wheeling');
-  wheelEl.animate([{ transform: `scale(${W.z * .78})`, opacity: 0 }, { transform: `scale(${W.z * 1.03})`, opacity: 1, offset: .7 }, { transform: `scale(${W.z})`, opacity: 1 }],
-    { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 300, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' });
+  document.body.classList.add('wheeling');
+  if (OPEN.target === 0 && !OPEN.raf) { OPEN.x = 0; OPEN.v = 0; }
+  spring(OPEN, 1, { response: .3, damping: .8, onFrame: paintWheel });
+  haptic(8);
   coach(2);
 }
 function closeWheel() {
   if (!W.open) return;
-  W.open = false; clearTimeout(W.dwell); document.body.classList.remove('wheeling');
-  const an = wheelEl.animate([{ transform: `scale(${W.z})`, opacity: 1 }, { transform: `scale(${W.z * .86})`, opacity: 0 }], { duration: 160, easing: 'ease-in', fill: 'forwards' });
-  an.onfinish = () => { if (!W.open) wheelEl.style.visibility = 'hidden'; };
+  W.open = false; kbd = null; clearTimeout(W.dwell); document.body.classList.remove('wheeling');
+  spring(OPEN, 0, { response: .2, damping: 1, onFrame: paintWheel }); // exits faster than it enters, no bounce
 }
 
 // ---------- dragging (Pointer Events: mouse, pen and touch; no library)
 const ghost = document.createElement('div'); ghost.className = 'ghost'; document.body.append(ghost);
 const shiftBtn = document.getElementById('shiftkey');
-let drag = null;
+let drag = null, kbd = null;
 function grab(e, f) {
   if (e.button > 0) return;
-  e.preventDefault();
+  e.preventDefault(); f.el.focus({ preventScroll: true });
+  if (W.open) closeWheel();
   files.forEach(o => o.el.classList.toggle('sel', o === f));
-  drag = { f, id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, live: false, touch: e.pointerType === 'touch' };
+  const r = f.el.getBoundingClientRect();
+  // keep the point you grabbed under the pointer (no snapping to the icon's centre)
+  drag = { f, id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top,
+    hist: [{ x: e.clientX, y: e.clientY, t: e.timeStamp }], live: false, touch: e.pointerType === 'touch' };
   try { f.el.setPointerCapture(e.pointerId); } catch {}
   f.el.onpointermove = move; f.el.onpointerup = f.el.onpointercancel = release;
 }
 let raf = 0;
+const ghostTo = () => { ghost.style.transform = `translate3d(${drag.x - drag.ox}px, ${drag.y - drag.oy}px, 0)`; };
 function move(e) {
   if (!drag || e.pointerId !== drag.id) return;
   drag.x = e.clientX; drag.y = e.clientY;
+  drag.hist.push({ x: e.clientX, y: e.clientY, t: e.timeStamp }); if (drag.hist.length > 6) drag.hist.shift();
   if (!drag.live && Math.hypot(drag.x - drag.x0, drag.y - drag.y0) > 6) startDrag();
-  if (drag.live && !raf) raf = requestAnimationFrame(() => {
-    raf = 0; if (!drag) return;
-    ghost.style.transform = `translate(${drag.x - 46}px, ${drag.y - 40}px)`;
-    if (W.open) setHover(drag.x, drag.y);
-  });
+  if (drag.live && !raf) raf = requestAnimationFrame(() => { raf = 0; if (!drag) return; ghostTo(); if (W.open) setHover(drag.x, drag.y); });
+}
+function velocity(h) { // px/s from the last few moves
+  const a = h[0], b = h[h.length - 1], dt = (b.t - a.t) / 1000;
+  return dt > 0 && dt < .2 ? { x: (b.x - a.x) / dt, y: (b.y - a.y) / dt } : { x: 0, y: 0 };
 }
 function startDrag() {
   drag.live = true;
-  ghost.innerHTML = ''; ghost.append(drag.f.el.cloneNode(true)); ghost.style.opacity = 1;
-  ghost.style.transform = `translate(${drag.x - 46}px, ${drag.y - 40}px)`;
+  const c = drag.f.el.cloneNode(true); c.style.transform = ''; c.removeAttribute('tabindex'); c.removeAttribute('role');
+  ghost.replaceChildren(c); ghost.style.opacity = 1; c.style.transformOrigin = `${drag.ox}px ${drag.oy}px`; ghostTo();
   drag.f.el.classList.add('lift');
   desk.classList.add('dragging');
   shiftBtn.classList.toggle('touch', drag.touch || matchMedia('(pointer: coarse)').matches);
@@ -463,36 +527,68 @@ function startDrag() {
 }
 function release(e) {
   if (!drag || e.pointerId !== drag.id) return;
-  const { f, live, x, y } = drag, act = W.open && e.type === 'pointerup' ? W.hover : null;
+  const { f, live, x, y, ox, oy } = drag, v = velocity(drag.hist), act = W.open && e.type === 'pointerup' ? W.hover : null;
   drag = null; f.el.onpointermove = f.el.onpointerup = f.el.onpointercancel = null;
   desk.classList.remove('dragging'); shiftBtn.classList.remove('down');
   ghost.style.opacity = 0; f.el.classList.remove('lift');
   if (!live) return;
+  const r = icons.getBoundingClientRect(), from = { x: x - ox - r.left, y: y - oy - r.top };
   const wasOpen = W.open; closeWheel();
-  if (act && !act.items) return run(act, f);
-  if (!wasOpen) { // a plain drag just moves the icon, like a real desktop
-    const r = icons.getBoundingClientRect(), { rows, cols } = cells();
-    const col = Math.max(0, Math.min(cols - 1, Math.floor((x - r.left - 20) / CELL.w))), row = Math.max(0, Math.min(rows - 1, Math.floor((y - r.top) / CELL.h)));
-    const c = col * rows + row, other = files.find(o => o.cell === c && o !== f);
-    if (other) setCell(other, f.cell);
-    setCell(f, c);
-  }
+  if (act && !act.items) { setCell(f, f.cell); return run(act, f, from); }
+  if (wasOpen) { setCell(f, f.cell, { from, v }); coach(1); return; } // cancelled on the wheel: it goes home the way it came
+  // a plain drag moves the icon like a real desktop; momentum projects where it lands
+  const proj = d => d / 1000 * .99 / (1 - .99);
+  const px = x + proj(v.x), py = y + proj(v.y), { rows, cols } = cells();
+  // the icon's centre (not the pointer) decides the cell
+  const col = Math.max(0, Math.min(cols - 1, Math.floor((px - ox + 46 - r.left - 20) / CELL.w))), row = Math.max(0, Math.min(rows - 1, Math.floor((py - oy + 50 - r.top - 4) / CELL.h)));
+  const c = col * rows + row, other = files.find(o => o.cell === c && o !== f);
+  if (other) setCell(other, f.cell);
+  setCell(f, c, { from, v });
   coach(1);
 }
 // Shift: the real key, or the big on-screen key on touch screens
-let shiftHeld = false;
+let shiftHeld = false, shiftTap = false;
 function shiftDown() {
   if (shiftHeld) return; shiftHeld = true;
-  if (!drag?.live) return;
-  if (!W.open) openWheel(drag.x, drag.y, drag.f.kind);
-  else if (W.hover?.items) { clearTimeout(W.dwell); expand(W.hover); } // Shift again opens the group under the pointer
+  if (W.open && W.hover?.items) { clearTimeout(W.dwell); expand(W.hover); if (kbd) { kbd.k = 0; kbdFocus(); } return; } // Shift again opens the group
+  if (drag?.live && !W.open) openWheel(drag.x, drag.y, drag.f.kind);
+}
+// keyboard alternative to drag and drop: focus a file, tap Shift, arrows, Enter
+const fileOf = el => files.find(f => f.el === el);
+function kbdOpen(f) {
+  const r = f.el.getBoundingClientRect();
+  files.forEach(o => o.el.classList.toggle('sel', o === f));
+  openWheel(Math.min(Math.max(r.left + r.width / 2, 280), innerWidth - 280), Math.min(Math.max(r.top + 40, 280), innerHeight - 280), f.kind);
+  kbd = { f, i: 0, k: -1 }; kbdFocus();
+}
+function kbdFocus() {
+  const z = W.z, a = kbd.k >= 0 ? W.sub.a0 + (kbd.k + .5) * SUB : kbd.i * W.step, r = (kbd.k >= 0 ? (RS1 + RS2) / 2 : (R1 + R2) / 2) * z;
+  setHover(W.cx + r * Math.sin(a), W.cy - r * Math.cos(a));
 }
 addEventListener('keydown', e => {
-  if (e.key === 'Shift') shiftDown();
-  if (e.key === 'Escape' && W.open) { closeWheel(); coach(1); }
+  if (e.key === 'Shift') { shiftTap = !e.repeat && !drag; shiftDown(); return; }
+  shiftTap = false;
+  if (e.key === 'Escape' && W.open) { closeWheel(); coach(1); return; }
+  if (!kbd || !W.open) return;
+  const n = kbd.k >= 0 ? W.sub.n : W.def.items.length, d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  if (d) { e.preventDefault(); if (kbd.k >= 0) kbd.k = (kbd.k + d + n) % n; else kbd.i = (kbd.i + d + n) % n; kbdFocus(); }
+  else if (e.key === 'Backspace' && kbd.k >= 0) { e.preventDefault(); collapse(); kbd.k = -1; kbdFocus(); }
+  else if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    const it = W.hover; if (!it) return;
+    if (it.items) { expand(it); kbd.k = 0; kbdFocus(); return; }
+    const f = kbd.f, r = icons.getBoundingClientRect(), fr = f.el.getBoundingClientRect();
+    closeWheel(); run(it, f, { x: fr.left - r.left, y: fr.top - r.top });
+  }
 });
-addEventListener('keyup', e => { if (e.key === 'Shift') shiftHeld = false; });
-addEventListener('blur', () => { shiftHeld = false; });
+addEventListener('keyup', e => {
+  if (e.key !== 'Shift') return;
+  shiftHeld = false;
+  const f = fileOf(document.activeElement);
+  if (shiftTap && f && !W.open) kbdOpen(f);
+  shiftTap = false;
+});
+addEventListener('blur', () => { shiftHeld = false; shiftTap = false; });
 shiftBtn.addEventListener('pointerdown', e => { e.preventDefault(); shiftBtn.classList.add('down'); shiftDown(); });
 shiftBtn.addEventListener('pointerup', () => { shiftBtn.classList.remove('down'); shiftHeld = false; });
 
@@ -546,7 +642,7 @@ const ANY = {
 const DEMO_EXT = { 'to-pdf': 'pdf', 'to-ico': 'ico', edit: 'png', docx: 'docx', jpg: 'jpg', png: 'png', txt: 'txt', split: 'zip', merge: 'pdf', rotpdf: 'pdf', clean: 'pdf',
   't-pdf': 'pdf', 't-docx': 'docx', extract: 'folder', list: 'txt', repack: 'zip', ext: 'dat', zip: 'zip' };
 const DEMO_SUFFIX = { edit: ' Düzenlenmiş', split: ' Sayfalar', rotpdf: ' Döndürülmüş', clean: ' Temiz', list: ' içerik', repack: ' Optimize', merge: ' Birleşik' };
-async function run(act, f) {
+async function run(act, f, from) {
   coach(1);
   const real = (f.kind === 'image' && IMG[act.id]) || (f.kind === 'text' && f.blob && TXT[act.id]) || ANY[act.id];
   let out = null;
@@ -554,7 +650,8 @@ async function run(act, f) {
   if (out?.none) return;
   if (!out) out = { ext: DEMO_EXT[act.id] || 'dat', suffix: DEMO_SUFFIX[act.id] || '', demo: true };
   const name = base(f.name) + (out.suffix || '') + '.' + out.ext;
-  addFile({ name, blob: out.blob || null, demo: !!out.demo, near: f });
+  addFile({ name, blob: out.blob || null, demo: !!out.demo, near: f, from });
+  haptic(10);
   toast(name, out.demo ? t('Demo — uygulamada gerçek dosya üretilir') : `${t('kaydedildi')} · ${t('indirmek için çift tıkla')}`);
 }
 </script>

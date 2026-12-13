@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#f4f4f7">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
-  :root { --accent:#ee5320; --ink:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea; --hot1:#ff9858; --hot2:#f4622b; --hot3:#d93d16; --f:-apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Inter, Roboto, sans-serif; }
+  :root { --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M3 2v17.5l4.6-4.4 3 7 3-1.3-3-6.8H17z' fill='%23fff' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, default; --accent:#ee5320; --ink:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea; --hot1:#ff9858; --hot2:#f4622b; --hot3:#d93d16; --f:-apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Inter, Roboto, sans-serif; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; font:15px/1.5 var(--f); color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased; }
@@ -21,28 +21,34 @@
 
   /* ---------- desktop ---------- */
   .desk { position:relative; height:100svh; min-height:560px; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none;
-    background:radial-gradient(1200px 700px at 78% 18%, #ffe3d3 0%, transparent 60%), radial-gradient(900px 600px at 12% 90%, #e9ecff 0%, transparent 55%), linear-gradient(160deg, #fbfbfd, #eef0f5); }
-  .menubar { position:absolute; inset:0 0 auto 0; height:44px; display:flex; align-items:center; gap:18px; padding:0 18px; z-index:20;
-    background:rgba(255,255,255,.66); backdrop-filter:blur(18px) saturate(1.6); -webkit-backdrop-filter:blur(18px) saturate(1.6); border-bottom:1px solid rgba(0,0,0,.06); font-size:13.5px; }
+    background:#0d1126 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1200' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23161b38'/><stop offset='.6' stop-color='%230d1126'/><stop offset='1' stop-color='%23080a18'/></linearGradient><radialGradient id='glow' cx='.22' cy='.95' r='.75'><stop offset='0' stop-color='%23ee5320' stop-opacity='.55'/><stop offset='.5' stop-color='%23b8326b' stop-opacity='.18'/><stop offset='1' stop-color='%23b8326b' stop-opacity='0'/></radialGradient><linearGradient id='a' x1='0' x2='1'><stop offset='0' stop-color='%23ffcf9e'/><stop offset='.45' stop-color='%23ff7a3d'/><stop offset='1' stop-color='%23c43a6e' stop-opacity='.2'/></linearGradient><linearGradient id='b' x1='0' x2='1'><stop offset='0' stop-color='%23ff9a6b'/><stop offset='.5' stop-color='%23e2457a'/><stop offset='1' stop-color='%236a3cc8' stop-opacity='.15'/></linearGradient><linearGradient id='c' x1='0' x2='1'><stop offset='0' stop-color='%23f4622b'/><stop offset='.6' stop-color='%237b3fd0'/><stop offset='1' stop-color='%233b2a8a' stop-opacity='0'/></linearGradient><filter id='s' x='-10%' y='-30%' width='120%' height='160%'><feGaussianBlur stdDeviation='7'/></filter><filter id='s2' x='-10%' y='-30%' width='120%' height='160%'><feGaussianBlur stdDeviation='28'/></filter></defs><rect width='1920' height='1200' fill='url(%23bg)'/><rect width='1920' height='1200' fill='url(%23glow)'/><g filter='url(%23s2)'><path d='M-200 1080 C 300 820, 700 1180, 1180 900 S 1900 560, 2200 700' fill='none' stroke='url(%23c)' stroke-width='220' stroke-linecap='round' opacity='0.55'/></g><g filter='url(%23s)'><path d='M-200 1010 C 320 760, 760 1120, 1220 860 S 1880 520, 2200 640' fill='none' stroke='url(%23b)' stroke-width='90' stroke-linecap='round' opacity='0.85'/><path d='M-200 930 C 360 700, 800 1040, 1260 800 S 1860 470, 2200 560' fill='none' stroke='url(%23a)' stroke-width='46' stroke-linecap='round' opacity='0.9'/><path d='M-200 880 C 380 660, 830 990, 1290 760 S 1850 440, 2200 520' fill='none' stroke='url(%23a)' stroke-width='14' stroke-linecap='round' opacity='0.55'/></g></svg>") center/cover no-repeat; color:#fff;
+    cursor:var(--arrow); }
+  .desk * { cursor:inherit; }
+  .desk input { cursor:text; }
+  .menubar { position:absolute; top:12px; right:12px; height:48px; display:flex; align-items:center; gap:16px; padding:0 6px 0 14px; z-index:20; border-radius:16px; color:#fff;
+    background:rgba(24,26,36,.5); backdrop-filter:blur(24px) saturate(1.5); -webkit-backdrop-filter:blur(24px) saturate(1.5); box-shadow:0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.12); font-size:13.5px; }
   .brand { display:flex; align-items:center; gap:9px; font-weight:700; letter-spacing:-.01em; text-decoration:none; }
   .brand img { width:24px; height:24px; }
-  .menubar nav { display:flex; gap:16px; color:var(--muted); }
-  .menubar nav a { text-decoration:none; } .menubar nav a:hover { color:var(--ink); }
-  .menubar .sp { flex:1; }
+  .menubar nav { display:flex; gap:16px; color:rgba(255,255,255,.72); }
+  .menubar nav a { text-decoration:none; } .menubar nav a:hover { color:#fff; }
+  .menubar .sp { display:none; }
   .lang { border:0; background:none; font:inherit; font-family:var(--f); color:var(--muted); cursor:pointer; padding:6px 10px; min-height:36px; border-radius:8px; }
-  .lang:hover { background:rgba(0,0,0,.05); color:var(--ink); }
+  .menubar .lang { color:rgba(255,255,255,.72); }
+  .lang:hover, .menubar .lang:hover { background:rgba(255,255,255,.1); color:#fff; }
   .cta { display:inline-flex; align-items:center; gap:7px; padding:7px 14px; border-radius:999px; font-weight:650; text-decoration:none; color:#fff;
     background:linear-gradient(180deg, var(--hot1), var(--hot2) 55%, var(--hot3)); box-shadow:0 4px 14px rgba(238,83,32,.32), inset 0 1px 0 rgba(255,255,255,.35); }
   .cta svg.i { width:16px; height:16px; }
 
-  .icons { position:absolute; inset:64px 0 110px 0; }
+  .icons { position:absolute; inset:14px 0 120px 0; }
   .file { position:absolute; left:0; top:0; width:92px; padding:8px 4px 6px; border-radius:14px; text-align:center; cursor:grab; touch-action:none; outline:none;
     transition:background-color .15s, opacity .2s; }
-  .file:hover { background:rgba(255,255,255,.55); }
-  .file:focus-visible { background:rgba(255,255,255,.7); box-shadow:0 0 0 3px rgba(238,83,32,.5); }
+  .file:hover { background:rgba(255,255,255,.12); }
+  .file:focus-visible { background:rgba(255,255,255,.16); box-shadow:0 0 0 2px rgba(255,255,255,.85); }
   .file .thumb { transition:scale .12s ease-out; }
   .file:active .thumb { scale:.95; } /* feedback on press, before any drag */
-  .file.sel { background:rgba(238,83,32,.10); box-shadow:inset 0 0 0 1px rgba(238,83,32,.35); }
+  .file.sel { background:rgba(255,255,255,.2); box-shadow:inset 0 0 0 1px rgba(255,255,255,.4); }
+  .file.match { background:rgba(238,83,32,.35); box-shadow:inset 0 0 0 1px rgba(255,180,140,.8); }
+  .marquee { position:absolute; z-index:5; border:1px solid rgba(120,170,255,.9); background:rgba(80,140,255,.22); pointer-events:none; }
   .file.lift { opacity:.35; }
   .file.new { animation:pop .32s cubic-bezier(.2,.9,.3,1.2); }
   @keyframes pop { from { scale:.5; opacity:0; } }
@@ -52,8 +58,8 @@
   .doc::before { content:''; position:absolute; right:0; top:0; border-width:0 13px 13px 0; border-style:solid; border-color:#eef0f5 #eef0f5 #dfe1e8 #dfe1e8; }
   .doc b { position:absolute; left:0; right:0; bottom:9px; font:800 10px/1 var(--f); letter-spacing:.04em; }
   .doc i { position:absolute; left:9px; right:9px; height:3px; border-radius:2px; background:#ececf1; }
-  .name { font-size:12.5px; letter-spacing:.005em; font-weight:600; line-height:1.25; word-break:break-word; text-shadow:0 1px 0 rgba(255,255,255,.8); }
-  .tag { display:inline-block; margin-top:3px; font-size:9.5px; font-weight:700; letter-spacing:.06em; color:var(--accent); }
+  .name { font-size:12.5px; letter-spacing:.005em; font-weight:600; line-height:1.25; word-break:break-word; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.75), 0 0 1px rgba(0,0,0,.8); }
+  .tag { display:inline-block; margin-top:3px; font-size:9.5px; font-weight:700; letter-spacing:.06em; color:#ffb48f; text-shadow:0 1px 2px rgba(0,0,0,.6); }
 
   .ghost { position:fixed; left:0; top:0; z-index:60; pointer-events:none; will-change:transform; transition:opacity .15s; }
   .ghost { width:92px; transition:opacity .15s; }
@@ -64,7 +70,7 @@
   .ghost .thumb { transform:rotate(-4deg) scale(1.06); filter:drop-shadow(0 14px 22px rgba(0,0,0,.22)); }
 
   /* coach: the three steps, lit as you do them */
-  .coach { position:absolute; left:50%; bottom:104px; transform:translateX(-50%); z-index:15; display:flex; gap:6px; padding:6px; border-radius:16px;
+  .coach { position:absolute; left:50%; bottom:70px; color:var(--ink); transform:translateX(-50%); z-index:15; display:flex; gap:6px; padding:6px; border-radius:16px;
     background:rgba(255,255,255,.78); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 10px 30px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.05); font-size:13px; white-space:nowrap; }
   .coach span { display:flex; align-items:center; gap:7px; padding:7px 12px; border-radius:11px; color:var(--muted); transition:background .2s, color .2s; }
   .coach span b { width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-size:11px; background:#ececf0; color:var(--muted); transition:inherit; }
@@ -74,26 +80,54 @@
   .coach em { font-style:normal; }
   .hero { position:absolute; right:clamp(20px,6vw,90px); top:50%; transform:translateY(-58%); max-width:min(520px,52vw); text-align:right; pointer-events:none; z-index:1; }
   .hero h1 { margin:0 0 12px; font-size:clamp(34px,5.4vw,68px); line-height:1.02; letter-spacing:-.035em; }
-  .hero h1 span { background:linear-gradient(120deg,var(--hot1),var(--hot3)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .hero p { margin:0; font-size:clamp(15px,1.5vw,18px); color:var(--muted); }
-  @media (max-width:720px) { .hero { left:20px; right:20px; top:auto; bottom:170px; transform:none; max-width:none; text-align:left; } .hero h1 { font-size:34px; } }
+  .hero h1 span { background:linear-gradient(120deg,#ffd2ae,var(--hot1) 60%,#ff7a3d); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero h1 { color:#fff; text-shadow:0 2px 30px rgba(0,0,0,.35); }
+  .hero p { margin:0; font-size:clamp(15px,1.5vw,18px); color:rgba(255,255,255,.8); text-shadow:0 1px 8px rgba(0,0,0,.4); }
+  @media (max-width:720px) { .hero { left:20px; right:20px; top:auto; bottom:130px; transform:none; max-width:none; text-align:left; } .hero h1 { font-size:34px; } }
   kbd { font:600 12px/1 var(--f); padding:3px 6px; border-radius:6px; background:#fff; border:1px solid #d9d9df; border-bottom-width:2px; }
 
-  .dock { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); z-index:15; display:flex; gap:10px; padding:9px 12px; border-radius:22px;
-    background:rgba(255,255,255,.6); backdrop-filter:blur(18px) saturate(1.5); -webkit-backdrop-filter:blur(18px) saturate(1.5); box-shadow:0 10px 30px rgba(0,0,0,.08), 0 0 0 1px rgba(255,255,255,.6) inset; }
-  .dock div { width:46px; height:46px; border-radius:12px; display:grid; place-items:center; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.08); color:#8e8e93; }
-  .dock div.me { background:none; box-shadow:none; } .dock div.me img { width:46px; height:46px; }
-  .dock label { cursor:pointer; }
+  /* taskbar: start, search, a few apps, the tray with sound and clock */
+  .taskbar { position:absolute; left:0; right:0; bottom:0; height:52px; z-index:30; color:#fff; display:flex; align-items:center;
+    background:rgba(22,24,34,.62); backdrop-filter:blur(30px) saturate(1.5); -webkit-backdrop-filter:blur(30px) saturate(1.5); border-top:1px solid rgba(255,255,255,.08); }
+  .tb-center { position:absolute; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:6px; }
+  .tb { width:42px; height:42px; border:0; border-radius:9px; background:none; color:#fff; display:grid; place-items:center; transition:background-color .12s; }
+  .tb:hover { background:rgba(255,255,255,.1); } .tb:active { background:rgba(255,255,255,.06); scale:.94; }
+  .tb img { width:26px; height:26px; } .tb svg.i { width:21px; height:21px; }
+  .tb.on::after { content:''; position:absolute; bottom:3px; width:14px; height:3px; border-radius:2px; background:var(--hot1); }
+  .tb { position:relative; }
+  .search { display:flex; align-items:center; gap:8px; width:230px; height:36px; padding:0 12px; border-radius:18px; background:rgba(255,255,255,.1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); }
+  .search:focus-within { background:rgba(255,255,255,.16); box-shadow:inset 0 0 0 1px rgba(255,255,255,.25); }
+  .search svg.i { width:17px; height:17px; opacity:.8; }
+  .search input { flex:1; min-width:0; border:0; outline:0; background:none; color:#fff; font:14px var(--f); }
+  .search input::placeholder { color:rgba(255,255,255,.6); }
+  .tray { margin-left:auto; display:flex; align-items:center; gap:2px; padding-right:10px; }
+  .clock { display:flex; flex-direction:column; align-items:flex-end; padding:0 8px; font-size:12px; line-height:1.3; font-variant-numeric:tabular-nums; }
+  .results { position:absolute; left:50%; bottom:62px; transform:translateX(-50%); z-index:40; width:min(380px,92vw); padding:8px; border-radius:16px; color:var(--ink);
+    background:rgba(255,255,255,.9); backdrop-filter:blur(24px) saturate(1.6); -webkit-backdrop-filter:blur(24px) saturate(1.6); box-shadow:0 20px 50px rgba(0,0,0,.35);
+    animation:rin .22s cubic-bezier(.2,.9,.3,1); transform-origin:50% 100%; }
+  @keyframes rin { from { opacity:0; transform:translateX(-50%) translateY(8px) scale(.98); } }
+  .results h4 { margin:4px 8px 6px; font-size:11.5px; letter-spacing:.06em; color:var(--muted); }
+  .results button { display:flex; width:100%; align-items:center; gap:10px; padding:8px; border:0; border-radius:10px; background:none; font:14px var(--f); color:inherit; text-align:left; }
+  .results button[aria-selected="true"], .results button:hover { background:rgba(238,83,32,.1); }
+  .results button span.k { margin-left:auto; font-size:12px; color:var(--muted); }
+  .results .ri { width:30px; height:30px; border-radius:7px; display:grid; place-items:center; background:#f2f2f5; font:800 9px var(--f); overflow:hidden; }
+  .results .ri img { width:30px; height:30px; object-fit:cover; }
+  .results p { margin:4px 8px; font-size:12.5px; color:var(--muted); }
+  /* Windows-style drag label next to the cursor */
+  .dragtip { position:fixed; left:0; top:0; z-index:90; pointer-events:none; padding:3px 8px; border-radius:4px; font:600 12px/1.4 var(--f); color:#1d1d1f; white-space:nowrap;
+    background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.3); opacity:0; transition:opacity .12s; }
+  .dragging .dragtip, body.dragging .dragtip { opacity:1; }
+  .dragtip b { color:var(--accent); }
 
   /* touch: there is no Shift key, so a big one appears while you drag */
-  .shiftkey { position:fixed; right:18px; bottom:96px; z-index:70; width:84px; height:84px; border-radius:24px; border:0; font:700 15px/1.1 var(--f); color:var(--ink);
+  .shiftkey { position:fixed; right:18px; bottom:130px; z-index:70; width:84px; height:84px; border-radius:24px; border:0; font:700 15px/1.1 var(--f); color:var(--ink);
     background:#fff; box-shadow:0 10px 30px rgba(0,0,0,.18); display:none; touch-action:none; }
   .shiftkey big { display:block; font-size:28px; }
   .dragging .shiftkey.touch { display:block; }
   .shiftkey.down { background:var(--accent); color:#fff; transform:scale(.96); }
 
   /* ---------- the wheel (same geometry family as the app: white, orange when chosen) ---------- */
-  #wheel { position:fixed; left:0; top:0; z-index:50; pointer-events:none; visibility:hidden; transform-origin:50% 50%; }
+  #wheel { position:fixed; left:0; top:0; z-index:50; pointer-events:none; visibility:hidden; transform-origin:50% 50%; color:var(--ink); }
   /* real frosted glass behind the slices (blurs whatever is under the wheel) */
   #wheel .glass { position:absolute; left:84px; top:84px; width:372px; height:372px; border-radius:50%;
     background:rgba(255,255,255,.38); backdrop-filter:blur(22px) saturate(1.7); -webkit-backdrop-filter:blur(22px) saturate(1.7); box-shadow:inset 0 1px 0 rgba(255,255,255,.9); }
@@ -148,26 +182,28 @@
 
   @media (max-width:720px) {
     .menubar nav { display:none; }
-    .icons { bottom:330px; }
-    .coach { bottom:96px; font-size:12px; } .coach span { padding:6px 8px; } .coach span:not(.on) em { display:none; }
-    .dock div:nth-child(n+5) { display:none; }
+    .icons { bottom:300px; }
+    .search { width:44px; padding:0 13px; } .search input { width:0; flex:0; } .search:focus-within { width:200px; } .search:focus-within input { flex:1; }
+    .menubar { left:auto; } .menubar .brand span { display:none; }
+    .tb-center { left:12px; transform:none; } .tb.hide-sm { display:none; }
+    .coach { bottom:66px; font-size:12px; } .coach span { padding:6px 8px; } .coach span:not(.on) em { display:none; }
   }
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   @media (pointer: coarse) { .hero small { display:none !important; } }
-  .hero small { display:block; margin-top:14px; font-size:13px; color:var(--muted); }
+  .hero small { display:block; margin-top:14px; font-size:13px; color:rgba(255,255,255,.62); }
   a:focus-visible, button:focus-visible { outline:3px solid rgba(238,83,32,.55); outline-offset:2px; border-radius:8px; }
   @media (prefers-reduced-transparency: reduce) {
-    .menubar, .coach, .dock, .toast { background:#fff; backdrop-filter:none; -webkit-backdrop-filter:none; }
+    .menubar, .coach, .taskbar, .toast { background:#1d1d1f; backdrop-filter:none; -webkit-backdrop-filter:none; }
     #wheel .glass { background:#fff; backdrop-filter:none; -webkit-backdrop-filter:none; }
   }
-  @media (prefers-contrast: more) { :root { --muted:#48484a; } .coach, .dock, .toast, .menubar { box-shadow:0 0 0 1.5px #1d1d1f; } }
+  @media (prefers-contrast: more) { :root { --muted:#48484a; } .coach, .taskbar, .toast, .menubar { box-shadow:0 0 0 1.5px #1d1d1f; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
 </style>
 </head>
 <body>
 <section class="desk" id="desk" aria-label="Demo masaüstü">
   <header class="menubar">
-    <a class="brand" href="#"><img src="logo.svg" alt="">Drag + Shift</a>
+    <a class="brand" href="#"><img src="logo.svg" alt=""><span>Drag + Shift</span></a>
     <nav><a href="#nasil" data-t="Nasıl çalışır">Nasıl çalışır</a><a href="#indir" data-t="İndir">İndir</a><a href="https://github.com/aytcode/Drag-Shift" rel="noopener">GitHub</a></nav>
     <span class="sp"></span>
     <button class="lang" id="lang" aria-label="Language">EN</button>
@@ -180,13 +216,20 @@
     <span><b>2</b><em data-html="<kbd>Shift</kbd>'e bas">Shift'e bas</em></span>
     <span><b>3</b><em data-t="Bir dilime bırak">Bir dilime bırak</em></span>
   </div>
-  <div class="dock" aria-hidden="true">
-    <div class="me"><img src="logo.svg" alt=""></div>
-    <div><svg class="i" viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg></div>
-    <div><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg></div>
-    <div><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg></div>
-    <div><label title="Kendi dosyanı ekle"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input type="file" id="pick" multiple hidden></label></div>
-  </div>
+  <div class="results" id="results" role="listbox" aria-label="Arama sonuçları" hidden></div>
+  <footer class="taskbar">
+    <div class="tb-center">
+      <button class="tb on" id="start" aria-label="Drag + Shift"><img src="logo.svg" alt=""></button>
+      <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="search" type="search" placeholder="Ara" data-ph="Ara" autocomplete="off" spellcheck="false" aria-label="Dosya ara"></label>
+      <button class="tb hide-sm" id="files" aria-label="Dosyalar"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg></button>
+      <label class="tb" title="Kendi dosyanı ekle" aria-label="Kendi dosyanı ekle"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input type="file" id="pick" multiple hidden></label>
+    </div>
+    <div class="tray">
+      <button class="tb" id="sound" aria-label="Ses" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+      <div class="clock" aria-live="off"><span id="time"></span><span id="date"></span></div>
+    </div>
+  </footer>
+  <div class="dragtip" id="dragtip"></div>
   <button class="shiftkey" id="shiftkey" aria-label="Shift"><big>⇧</big>Shift</button>
   <div id="wheel" aria-hidden="true"></div>
 </section>
@@ -220,7 +263,8 @@ let LANG = (localStorage.getItem('ds-lang') || (navigator.language || 'tr').slic
 const EN = {
   'Sürükle.<br>Bas <span>Shift</span>.<br>Bırak.': 'Drag.<br>Press <span>Shift</span>.<br>Drop.',
   "Soldaki bir dosyayı tut ve sürükle, sürüklerken Shift'e bas. Kendi dosyanı da bu sayfaya bırakabilirsin — hiçbir şey yüklenmez.": 'Grab a file on the left and drag it, then press Shift while dragging. You can drop your own files on this page too — nothing is uploaded.',
-  'Nasıl çalışır': 'How it works',
+  'Nasıl çalışır': 'How it works', 'Ara': 'Search', 'Dosyalar': 'Files', 'Sonuç yok': 'No results', 'EN İYİ EŞLEŞME': 'BEST MATCH',
+  'seç, sonra Shift\'e dokun': 'select, then tap Shift', "Shift'e bas": 'Press Shift', 'Masaüstüne taşı': 'Move to Desktop',
   "Klavyeyle: dosyayı Tab ile seç, Shift'e dokun, oklarla seç, Enter.": 'Keyboard: Tab to a file, tap Shift, use the arrows, Enter.',
   "sürükle ya da Shift'e dokun": 'drag it, or tap Shift', 'İndir': 'Download', 'Ücretsiz indir': 'Free download', 'Bir dosyayı tut, sürükle': 'Grab a file, drag it',
   "<kbd>Shift</kbd>'e bas": 'Press <kbd>Shift</kbd>', 'Bir dilime bırak': 'Drop on a slice', 'Sürükle. Shift. Bırak.': 'Drag. Shift. Drop.',
@@ -244,6 +288,8 @@ function applyLang() {
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll('[data-html]').forEach(el => el.innerHTML = t(el.dataset.html));
   document.getElementById('lang').textContent = LANG === 'tr' ? 'EN' : 'TR';
+  document.querySelectorAll('[data-ph]').forEach(el => el.placeholder = t(el.dataset.ph));
+  window.tickClock?.();
 }
 document.getElementById('lang').onclick = () => { LANG = LANG === 'tr' ? 'en' : 'tr'; localStorage.setItem('ds-lang', LANG); applyLang(); };
 applyLang();
@@ -452,6 +498,8 @@ function setHover(x, y) {
   if (W.sub && h?.i != null && h.i !== W.sub.gi) collapse();
   if (key === W.hoverKey) return;
   W.hoverKey = key; W.hover = it;
+  if (it) sfx.tick();
+  tipText();
   wheelEl.querySelectorAll('.hot').forEach(e => e.classList.remove('hot'));
   if (h?.sub != null) wheelEl.querySelectorAll(`[data-k="${h.sub}"]`).forEach(e => e.classList.add('hot'));
   else if (h) wheelEl.querySelectorAll(`[data-i="${h.i}"]`).forEach(e => e.classList.add('hot'));
@@ -477,6 +525,7 @@ function openWheel(x, y, kind) {
   document.body.classList.add('wheeling');
   if (OPEN.target === 0 && !OPEN.raf) { OPEN.x = 0; OPEN.v = 0; }
   spring(OPEN, 1, { response: .3, damping: .8, onFrame: paintWheel });
+  sfx.pop();
   haptic(8);
   coach(2);
 }
@@ -492,7 +541,7 @@ const shiftBtn = document.getElementById('shiftkey');
 let drag = null, kbd = null;
 function grab(e, f) {
   if (e.button > 0) return;
-  e.preventDefault(); f.el.focus({ preventScroll: true });
+  e.preventDefault(); f.el.focus({ preventScroll: true }); sfx.click();
   if (W.open) closeWheel();
   files.forEach(o => o.el.classList.toggle('sel', o === f));
   const r = f.el.getBoundingClientRect();
@@ -509,7 +558,7 @@ function move(e) {
   drag.x = e.clientX; drag.y = e.clientY;
   drag.hist.push({ x: e.clientX, y: e.clientY, t: e.timeStamp }); if (drag.hist.length > 6) drag.hist.shift();
   if (!drag.live && Math.hypot(drag.x - drag.x0, drag.y - drag.y0) > 6) startDrag();
-  if (drag.live && !raf) raf = requestAnimationFrame(() => { raf = 0; if (!drag) return; ghostTo(); if (W.open) setHover(drag.x, drag.y); });
+  if (drag.live && !raf) raf = requestAnimationFrame(() => { raf = 0; if (!drag) return; ghostTo(); tipTo(drag.x, drag.y); if (W.open) setHover(drag.x, drag.y); });
 }
 function velocity(h) { // px/s from the last few moves
   const a = h[0], b = h[h.length - 1], dt = (b.t - a.t) / 1000;
@@ -518,6 +567,7 @@ function velocity(h) { // px/s from the last few moves
 function startDrag() {
   drag.live = true;
   const c = drag.f.el.cloneNode(true); c.style.transform = ''; c.removeAttribute('tabindex'); c.removeAttribute('role');
+  tipText(); tipTo(drag.x, drag.y);
   ghost.replaceChildren(c); ghost.style.opacity = 1; c.style.transformOrigin = `${drag.ox}px ${drag.oy}px`; ghostTo();
   drag.f.el.classList.add('lift');
   desk.classList.add('dragging');
@@ -566,7 +616,8 @@ function kbdFocus() {
   setHover(W.cx + r * Math.sin(a), W.cy - r * Math.cos(a));
 }
 addEventListener('keydown', e => {
-  if (e.key === 'Shift') { shiftTap = !e.repeat && !drag; shiftDown(); return; }
+  if (e.target.matches?.('input')) return; // typing in the search box
+  if (e.key === 'Shift') { if (!e.repeat) sfx.key(); shiftTap = !e.repeat && !drag; shiftDown(); return; }
   shiftTap = false;
   if (e.key === 'Escape' && W.open) { closeWheel(); coach(1); return; }
   if (!kbd || !W.open) return;
@@ -582,7 +633,7 @@ addEventListener('keydown', e => {
   }
 });
 addEventListener('keyup', e => {
-  if (e.key !== 'Shift') return;
+  if (e.key !== 'Shift' || e.target.matches?.('input')) { if (e.key === 'Shift') shiftHeld = false; return; }
   shiftHeld = false;
   const f = fileOf(document.activeElement);
   if (shiftTap && f && !W.open) kbdOpen(f);
@@ -591,6 +642,106 @@ addEventListener('keyup', e => {
 addEventListener('blur', () => { shiftHeld = false; shiftTap = false; });
 shiftBtn.addEventListener('pointerdown', e => { e.preventDefault(); shiftBtn.classList.add('down'); shiftDown(); });
 shiftBtn.addEventListener('pointerup', () => { shiftBtn.classList.remove('down'); shiftHeld = false; });
+
+// ---------- sounds, made on the fly with Web Audio (nothing to download); the speaker in the tray mutes them
+const sfx = (() => {
+  let ac = null, on = localStorage.getItem('ds-sound') !== 'off';
+  const ctx = () => { if (!on) return null; ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; };
+  const noise = (a, dur) => { const b = a.createBuffer(1, Math.ceil(a.sampleRate * dur), a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3; const n = a.createBufferSource(); n.buffer = b; return n; };
+  const env = (a, peak, dur, at = a.currentTime) => { const g = a.createGain(); g.gain.setValueAtTime(peak, at); g.gain.exponentialRampToValueAtTime(.0001, at + dur); g.connect(a.destination); return g; };
+  const tone = (f0, f1, dur, peak, type = 'sine', delay = 0) => { const a = ctx(); if (!a) return; const at = a.currentTime + delay, o = a.createOscillator();
+    o.type = type; o.frequency.setValueAtTime(f0, at); o.frequency.exponentialRampToValueAtTime(f1, at + dur); o.connect(env(a, peak, dur, at)); o.start(at); o.stop(at + dur + .02); };
+  const thock = (freq, q, peak, dur) => { const a = ctx(); if (!a) return; const n = noise(a, dur), f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+    n.connect(f); f.connect(env(a, peak, dur)); n.start(); };
+  return {
+    get on() { return on; },
+    toggle() { on = !on; localStorage.setItem('ds-sound', on ? 'on' : 'off'); return on; },
+    click() { thock(2400, 1.2, .5, .03); tone(1800, 900, .025, .05, 'triangle'); },          // mouse button
+    key() { thock(1700 + Math.random() * 900, 2.5, .35, .045); },                            // keyboard
+    pop() { tone(320, 640, .09, .09); },                                                     // wheel opens
+    tick() { tone(1500, 1400, .018, .025, 'triangle'); },                                    // over a slice
+    done() { tone(880, 880, .12, .06); tone(1320, 1320, .18, .05, 'sine', .07); },           // saved
+  };
+})();
+const soundBtn = document.getElementById('sound');
+const paintSound = () => { soundBtn.setAttribute('aria-pressed', sfx.on); soundBtn.querySelector('.w').style.opacity = sfx.on ? 1 : 0; };
+soundBtn.onclick = () => { sfx.toggle(); paintSound(); sfx.click(); };
+paintSound();
+desk.addEventListener('pointerdown', e => { if (!e.target.closest('.file, #sound')) sfx.click(); });
+
+// Windows-style label beside the cursor while dragging: what dropping here would do
+const tip = document.getElementById('dragtip');
+const tipTo = (x, y) => { tip.style.transform = `translate3d(${x + 16}px, ${y + 22}px, 0)`; };
+function tipText() {
+  if (!drag?.live) return;
+  tip.innerHTML = W.open ? (W.hover && !W.hover.items ? `<b>+</b> ${t(W.hover.label)}` : W.hover ? `${t(W.hover.label)} ›` : t(W.def.title))
+    : `<b>⇧</b> ${t("Shift'e bas")}`;
+}
+
+// clock in the tray
+function tickClock() {
+  const d = new Date(), loc = LANG === 'tr' ? 'tr-TR' : 'en-US';
+  document.getElementById('time').textContent = d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
+  document.getElementById('date').textContent = d.toLocaleDateString(loc, { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+window.tickClock = tickClock; tickClock(); setInterval(tickClock, 15000);
+
+// search: type to find a file on the desktop; Enter selects it, then a tap on Shift opens its wheel
+const search = document.getElementById('search'), results = document.getElementById('results');
+let found = [], pick = 0;
+function showResults() {
+  const q = search.value.trim().toLocaleLowerCase(LANG);
+  files.forEach(f => f.el.classList.toggle('match', !!q && f.name.toLocaleLowerCase(LANG).includes(q)));
+  if (!q) { results.hidden = true; found = []; return; }
+  found = files.filter(f => f.name.toLocaleLowerCase(LANG).includes(q)); pick = Math.min(pick, Math.max(0, found.length - 1));
+  results.hidden = false;
+  results.innerHTML = found.length ? `<h4>${t('EN İYİ EŞLEŞME')}</h4>` : `<p>${t('Sonuç yok')}</p>`;
+  found.slice(0, 6).forEach((f, i) => {
+    const b = document.createElement('button'); b.setAttribute('role', 'option'); b.setAttribute('aria-selected', i === pick);
+    const ext = f.name.split('.').pop().toUpperCase();
+    b.innerHTML = `<span class="ri">${f.url ? `<img src="${f.url}" alt="">` : `<span style="color:${COLORS[ext.toLowerCase()] || '#6e6e73'}">${ext}</span>`}</span><span class="n"></span><span class="k">${i === pick ? '↵' : ''}</span>`;
+    b.querySelector('.n').textContent = f.name;
+    b.onpointerdown = e => e.preventDefault();
+    b.onclick = () => choose(f);
+    results.append(b);
+  });
+  if (found.length) results.insertAdjacentHTML('beforeend', `<p>↵ ${t("seç, sonra Shift'e dokun")}</p>`);
+}
+function choose(f) {
+  sfx.click();
+  search.value = ''; showResults(); search.blur();
+  files.forEach(o => o.el.classList.toggle('sel', o === f));
+  f.el.focus(); coach(2);
+}
+search.addEventListener('input', () => { pick = 0; showResults(); });
+search.addEventListener('keydown', e => {
+  if (!['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) sfx.key();
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); pick = Math.max(0, Math.min(found.length - 1, pick + (e.key === 'ArrowDown' ? 1 : -1))); showResults(); }
+  if (e.key === 'Enter' && found[pick]) choose(found[pick]);
+  if (e.key === 'Escape') { search.value = ''; showResults(); search.blur(); }
+});
+search.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== search) { results.hidden = true; files.forEach(f => f.el.classList.remove('match')); } }, 120));
+search.addEventListener('focus', () => { if (search.value) showResults(); });
+document.getElementById('start').onclick = () => { search.focus(); };
+document.getElementById('files').onclick = () => { files[0]?.el.focus(); files.forEach((o, i) => o.el.classList.toggle('sel', i === 0)); };
+
+// box selection on the empty desktop, like any file manager
+let box = null;
+icons.addEventListener('pointerdown', e => {
+  if (e.target !== icons || e.button > 0 || e.pointerType === 'touch') return;
+  files.forEach(f => f.el.classList.remove('sel'));
+  const r = icons.getBoundingClientRect(), el = document.createElement('div'); el.className = 'marquee'; icons.append(el);
+  box = { x0: e.clientX - r.left, y0: e.clientY - r.top, el, r };
+  try { icons.setPointerCapture(e.pointerId); } catch {}
+});
+icons.addEventListener('pointermove', e => {
+  if (!box) return;
+  const x = e.clientX - box.r.left, y = e.clientY - box.r.top, L = Math.min(x, box.x0), T = Math.min(y, box.y0), Wd = Math.abs(x - box.x0), H = Math.abs(y - box.y0);
+  Object.assign(box.el.style, { left: L + 'px', top: T + 'px', width: Wd + 'px', height: H + 'px' });
+  files.forEach(f => { const fx = f.px.x, fy = f.py.x; f.el.classList.toggle('sel', fx < L + Wd && fx + 92 > L && fy < T + H && fy + 100 > T); });
+});
+const endBox = () => { box?.el.remove(); box = null; };
+icons.addEventListener('pointerup', endBox); icons.addEventListener('pointercancel', endBox);
 
 // ---------- coach
 const steps = [...document.querySelectorAll('#coach span')];
@@ -651,6 +802,7 @@ async function run(act, f, from) {
   if (!out) out = { ext: DEMO_EXT[act.id] || 'dat', suffix: DEMO_SUFFIX[act.id] || '', demo: true };
   const name = base(f.name) + (out.suffix || '') + '.' + out.ext;
   addFile({ name, blob: out.blob || null, demo: !!out.demo, near: f, from });
+  sfx.done();
   haptic(10);
   toast(name, out.demo ? t('Demo — uygulamada gerçek dosya üretilir') : `${t('kaydedildi')} · ${t('indirmek için çift tıkla')}`);
 }

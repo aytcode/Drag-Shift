@@ -54,5 +54,5 @@ jobs:
             esac
           done
           ls -la out
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Drag + Shift $v" --notes "Windows: Setup .exe · macOS: .zip (Apple Silicon / Intel) · Linux: AppImage / .deb"
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Drag + Shift $v" --notes "Windows: Setup .exe · macOS: .zip (Apple Silicon / Intel) · Linux: AppImage / .deb" || true  # another platform may have just created it
           gh release upload "$GITHUB_REF_NAME" out/* --clobber

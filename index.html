@@ -267,6 +267,7 @@
   /* progress card */
   body.toast { background:transparent; }
   /* alpha 1/255: invisible, but Windows still hit-tests it, so the file drag reaches the hidden wheel */
+  body.wheel { overflow:hidden; }
   body.wheel.armed::before { content:''; position:fixed; inset:0; border-radius:50%; background:rgba(128,128,128,.004); }
   .tcard { position:fixed; left:10px; right:10px; top:10px; padding:16px 18px 16px 18px; border-radius:20px; display:grid; grid-template-columns:auto 1fr auto; gap:6px 14px; align-items:center;
     background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(247,247,249,.98)); border:1px solid rgba(255,255,255,.85);
@@ -487,7 +488,7 @@ const WHEELS = {
 // geometry: main ring R1–R2, glass rim to R2+RIM, option arc RS1–RS2
 const R1 = 84, R2 = 200, RIM = 16, RS1 = R2 + RIM + 8, RS2 = RS1 + 78, SIZE = (RS2 + 24) * 2, C = SIZE / 2;
 const SUB_STEP = 0.36; // radians per option in the outer arc
-const wheel = { el: document.getElementById('wheel'), open: false, revealed: false, def: null, items: [], hover: null, hot: null, sub: null, cx: 0, cy: 0 };
+const wheel = { zoom: 1, lite: false, el: document.getElementById('wheel'), open: false, revealed: false, def: null, items: [], hover: null, hot: null, sub: null, cx: 0, cy: 0 };
 Object.assign(wheel.el.style, { width: SIZE + 'px', height: SIZE + 'px' });
 
 // Tiny spring (Apple-style damping ratio + response). Interruptible: it always starts
@@ -510,7 +511,7 @@ function springTo(state, target, { response = .35, damping = 1, onFrame, onRest 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const openState = { x: 0, v: 0, raf: 0, target: 0 };
 function paintOpen(p) {
-  const s = reducedMotion.matches ? 1 : .8 + .2 * p;
+  const s = (reducedMotion.matches ? 1 : .8 + .2 * p) * wheel.zoom;
   wheel.el.style.transform = `scale(${s})`;
   wheel.el.style.opacity = clamp(p * 2.2, 0, 1);
   wheel.el.style.visibility = p < .01 && !wheel.revealed ? 'hidden' : 'visible';
@@ -535,12 +536,16 @@ function revealWheel() {
   wheel.el.classList.add('open');
   openState.x = 0; openState.v = 0;
   // a little bounce on arrival: the wheel is "thrown" open by the gesture
-  springTo(openState, 1, { response: .26, damping: .78, onFrame: paintOpen });
+  // while it moves the wheel is one GPU layer; at rest it is redrawn crisp at its (scaled) size
+  wheel.el.style.willChange = 'transform,opacity';
+  const sharp = () => { wheel.el.style.willChange = 'auto'; };
+  springTo(openState, 1, wheel.lite ? { response: .16, damping: 1, onFrame: paintOpen, onRest: sharp } : { response: .26, damping: .78, onFrame: paintOpen, onRest: sharp });
 }
 function closeWheel() {
   wheel.open = false; wheel.revealed = false; wheel.hover = null; wheel.hot = null; collapseSub();
   wheel.el.classList.remove('open');
-  springTo(openState, 0, { response: .2, damping: 1, onFrame: paintOpen });
+  wheel.el.style.willChange = 'transform,opacity';
+  springTo(openState, 0, { response: wheel.lite ? .12 : .2, damping: 1, onFrame: paintOpen });
 }
 function setMode() {} // one wheel per kind now
 // Shift while a group is under the pointer opens its options.
@@ -603,8 +608,9 @@ function prepareGlass(g) {
 function applyGlass() {
   const el = wheel.el.querySelector('.glass');
   if (!el || !wheel.wantGlass || !glassCache.url || !wheel.win) return;
-  const b = glassCache.bounds, ox = wheel.win.x + wheel.cx - 256, oy = wheel.win.y + wheel.cy - 256; // glass box (512px) in screen coords
-  Object.assign(el.style, { backgroundImage: `url(${glassCache.url})`, backgroundSize: `${b.width}px ${b.height}px`, backgroundPosition: `${b.x - ox}px ${b.y - oy}px` });
+  // glass box (512px, scaled with the wheel) in screen coords; the background is in the box's own unscaled px
+  const z = wheel.zoom, b = glassCache.bounds, ox = wheel.win.x + wheel.cx - 256 * z, oy = wheel.win.y + wheel.cy - 256 * z;
+  Object.assign(el.style, { backgroundImage: `url(${glassCache.url})`, backgroundSize: `${b.width / z}px ${b.height / z}px`, backgroundPosition: `${(b.x - ox) / z}px ${(b.y - oy) / z}px` });
   el.classList.add('on');
 }
 function setCenter(it) {
@@ -645,7 +651,7 @@ function setHover(id) {
   wheel.hover = id;
 }
 function hitWheel(x, y) {
-  const dx = x - wheel.cx, dy = y - wheel.cy, d = Math.hypot(dx, dy);
+  const dx = (x - wheel.cx) / wheel.zoom, dy = (y - wheel.cy) / wheel.zoom, d = Math.hypot(dx, dy);
   let a = Math.atan2(dx, -dy); if (a < 0) a += 2 * Math.PI;
   if (wheel.sub) {
     let rel = a - wheel.sub.a0; rel = ((rel % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
@@ -663,7 +669,7 @@ let dwell;
 function updateHover(x, y) {
   if (!wheel.open) return;
   const hit = hitWheel(x, y);
-  wheel.lastD = Math.hypot(x - wheel.cx, y - wheel.cy);
+  wheel.lastD = Math.hypot(x - wheel.cx, y - wheel.cy) / wheel.zoom;
   const it = hit?.sub || hit?.item || null;
   if (hit?.item && wheel.sub && hit.item !== wheel.sub.group) collapseSub();
   if (it !== wheel.hot) {
@@ -1558,7 +1564,7 @@ if (DESKTOP_MODE && DESKTOP_MODE !== 'wheel' && DESKTOP_MODE !== 'home') for (co
 
 if (DESKTOP_MODE === 'wheel') {
   const D = window.desktop;
-  let kind = null, mode = 'convert', at = { x: innerWidth / 2, y: innerHeight / 2 };
+  let kind = null, mode = 'convert', at = { x: innerWidth / 2, y: innerHeight / 2 }, expanding = 'full';
   const show = (k, reveal) => { kind = k; openWheel(at.x, at.y, k, mode, { reveal }); };
   // main places the window around the cursor (kept on screen) and tells us where the cursor is in it
   D.onShow(info => {
@@ -1566,10 +1572,21 @@ if (DESKTOP_MODE === 'wheel') {
     wheel.win = { x: info?.winX ?? 0, y: info?.winY ?? 0 };
     wheel.wantGlass = !!info?.glass && info.glass <= glassCache.at; // only a snapshot from this drag
     mode = info?.mode || 'convert';
+    wheel.zoom = info?.zoom || 1; wheel.lite = !!info?.lite;
+    expanding = info?.zoom ? 'small' : 'full'; // main starts us small and grows us when files arrive
     document.body.classList.add('armed'); // invisible but hit-testable, so the drag can reach us
     show('other', false);
   });
   D.onGlass(g => prepareGlass(g));
+  // the window has grown to the wheel's size: move the wheel under the cursor and show it
+  D.onGeom(g => {
+    at = { x: g.cx, y: g.cy }; wheel.win = { x: g.winX, y: g.winY };
+    expanding = 'full';
+    if (!wheel.open) return;
+    wheel.cx = at.x; wheel.cy = at.y;
+    wheel.el.style.left = wheel.cx - C + 'px'; wheel.el.style.top = wheel.cy - C + 'px';
+    applyGlass(); revealWheel();
+  });
   D.onHide(() => { document.body.classList.remove('armed'); closeWheel(); });
   D.onCycle(() => { if (wheel.open) cycleMode(); });
   const over = e => {
@@ -1578,6 +1595,11 @@ if (DESKTOP_MODE === 'wheel') {
     if (!isFileDrag(e)) { e.dataTransfer.dropEffect = 'none'; return; }
     e.dataTransfer.dropEffect = 'copy';
     const k = dragKind(e);
+    if (expanding !== 'full') { // first file drag: ask main to grow the window, reveal once it has
+      if (!wheel.open || k !== kind) show(k, false);
+      if (expanding === 'small') { expanding = 'asked'; D.expand(); }
+      return;
+    }
     if (!wheel.open || k !== kind) show(k, true); else revealWheel();
     document.body.classList.remove('armed'); // the wheel itself now catches the drag
     updateHover(e.clientX, e.clientY);

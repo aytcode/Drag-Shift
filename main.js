@@ -9,7 +9,17 @@ const input = require('./input')();
 
 const leftHeld = () => input.mouseDown();
 
-const WHEEL = 680; // the wheel (652px with its option arc) plus room for the shadow
+const WHEEL = 680; // the wheel (652px with its option arc) plus room for the shadow, at full size
+const ARMED = 160; // the invisible window that waits for the drag: small, so it covers nothing else
+// Low-end machines (few cores or little memory) skip the glass snapshot and use a shorter animation.
+const LITE = os.cpus().length <= 4 || os.totalmem() < 6 * 1024 ** 3;
+const SIZES = { small: .7, medium: .85, large: 1 };
+// The wheel's scale on a display: a fixed size from the tray menu, or about 60% of the shorter side.
+function wheelZoom(display) {
+  if (SIZES[settings.wheelSize]) return SIZES[settings.wheelSize];
+  const { width, height } = display.workArea;
+  return Math.min(1, Math.max(.55, Math.min(width, height) * .6 / 652));
+}
 let wheelWin, tray;
 let shown = false;
 
@@ -41,11 +51,13 @@ function createWheel() {
 
 // ---------- settings (interface language)
 const SETTINGS = () => path.join(app.getPath('userData'), 'settings.json');
-let settings = { lang: 'tr' };
+let settings = { lang: 'tr', wheelSize: 'auto' };
+const saveSettings = () => fs.writeFileSync(SETTINGS(), JSON.stringify(settings));
+function setWheelSize(size) { settings.wheelSize = size; saveSettings(); buildTray(); }
 function loadSettings() { try { Object.assign(settings, JSON.parse(fs.readFileSync(SETTINGS(), 'utf8'))); } catch {} }
 function setLang(lang) {
   settings.lang = lang;
-  fs.writeFileSync(SETTINGS(), JSON.stringify(settings));
+  saveSettings();
   wheelWin.loadFile('index.html', { query: { mode: 'wheel', lang } });
   buildTray();
 }
@@ -58,7 +70,7 @@ const canCapture = () => process.platform === 'win32'
   || (process.platform === 'darwin' && systemPreferences.getMediaAccessStatus('screen') === 'granted')
   || (process.platform === 'linux' && process.env.XDG_SESSION_TYPE !== 'wayland');
 function captureScreen() {
-  if (!canCapture() || snapping || (snap && Date.now() - snap.at < 1500)) return;
+  if (LITE || !canCapture() || snapping || (snap && Date.now() - snap.at < 1500)) return;
   snapping = true;
   const d = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
   desktopCapturer.getSources({ types: ['screen'], thumbnailSize: { width: Math.round(d.size.width / 4), height: Math.round(d.size.height / 4) } })
@@ -71,15 +83,21 @@ function captureScreen() {
     .finally(() => { snapping = false; });
 }
 
+// The window starts small and invisible around the cursor (so pressing Shift over other apps
+// covers nothing) and grows to the wheel's size only once a drag that carries files reaches it.
+let full = null;
+const fit = (c, size, lo, len) => Math.round(Math.min(Math.max(c - size / 2, lo), lo + len - size));
 function showWheel(mode = 'convert') {
-  const p = screen.getCursorScreenPoint(), db = screen.getDisplayNearestPoint(p).bounds;
+  const p = screen.getCursorScreenPoint(), d = screen.getDisplayNearestPoint(p), db = d.bounds;
+  const zoom = wheelZoom(d), size = Math.round(WHEEL * zoom);
   // keep the whole wheel (and its option arc) on the cursor's screen
-  const x = Math.round(Math.min(Math.max(p.x - WHEEL / 2, db.x), db.x + db.width - WHEEL));
-  const y = Math.round(Math.min(Math.max(p.y - WHEEL / 2, db.y), db.y + db.height - WHEEL));
-  wheelWin.setBounds({ x, y, width: WHEEL, height: WHEEL });
+  const x = fit(p.x, size, db.x, db.width), y = fit(p.y, size, db.y, db.height);
+  full = { x, y, size, cx: p.x - x, cy: p.y - y };
+  const ax = fit(p.x, ARMED, db.x, db.width), ay = fit(p.y, ARMED, db.y, db.height);
+  wheelWin.setBounds({ x: ax, y: ay, width: ARMED, height: ARMED });
   lastDrop = p;
   const glass = snap && Date.now() - snap.at < 20000 ? snap.at : 0;
-  wheelWin.webContents.send('wheel:show', { cx: p.x - x, cy: p.y - y, winX: x, winY: y, glass, mode });
+  wheelWin.webContents.send('wheel:show', { cx: p.x - ax, cy: p.y - ay, winX: ax, winY: ay, glass, mode, zoom, lite: LITE });
   wheelWin.showInactive();
   wheelWin.moveTop(); // above any open tool window, so the drop always lands on the wheel
   shown = true;
@@ -121,7 +139,7 @@ function startWatching() {
     if (e && !esc) hideWheel();
     mouse = m; shift = s; esc = e;
   }, 20);
-  log('watching input', input.name, input.reason || '');
+  log('watching input', input.name, input.reason || '', LITE ? '(lite)' : '');
 }
 
 // One tool window at a time: a new drop replaces the previous editor instead of
@@ -199,6 +217,12 @@ ipcMain.handle('rename', (_e, src, newName) => {
 ipcMain.handle('read', (_e, p) => new Uint8Array(fs.readFileSync(p)));
 ipcMain.on('editor', (_e, file, tool) => { log('editor', tool, file); openEditor(file, tool); });
 ipcMain.on('hide', hideWheel);
+ipcMain.on('wheel-expand', () => {
+  if (!shown || !full) return;
+  const { x, y, size, cx, cy } = full; full = null;
+  wheelWin.setBounds({ x, y, width: size, height: size });
+  wheelWin.webContents.send('wheel:geom', { cx, cy, winX: x, winY: y });
+});
 ipcMain.on('close', e => BrowserWindow.fromWebContents(e.sender)?.close());
 // ---------- progress card (warm glass like the wheel), shown where the file was dropped
 let toastWin, toastTimer, toastReady = false, toastState = null, lastDrop = null;
@@ -265,6 +289,10 @@ function buildTray() {
       { label: 'Türkçe', type: 'radio', checked: tr, click: () => setLang('tr') },
       { label: 'English', type: 'radio', checked: !tr, click: () => setLang('en') },
     ] },
+    { label: tr ? 'Çark boyutu' : 'Wheel size', submenu: [
+      ['auto', tr ? 'Otomatik (ekrana göre)' : 'Automatic (fits the screen)'],
+      ['small', tr ? 'Küçük' : 'Small'], ['medium', tr ? 'Orta' : 'Medium'], ['large', tr ? 'Büyük' : 'Large'],
+    ].map(([k, label]) => ({ label, type: 'radio', checked: (SIZES[settings.wheelSize] ? settings.wheelSize : 'auto') === k, click: () => setWheelSize(k) })) },
     { label: tr ? 'Bilgisayar açılınca başlat' : 'Start at login', type: 'checkbox', checked: getAutostart(), click: i => setAutostart(i.checked) },
     { type: 'separator' },
     { label: tr ? 'Kapat' : 'Quit', click: () => app.quit() },
@@ -306,11 +334,15 @@ if (process.argv.includes('--smoke')) {
     captureScreen();
     setTimeout(() => {
       const { x, y, width, height } = screen.getPrimaryDisplay().bounds;
-      const wx = x + Math.round((width - WHEEL) / 2), wy = y + Math.round((height - WHEEL) / 2);
-      wheelWin.setBounds({ x: wx, y: wy, width: WHEEL, height: WHEEL });
-      wheelWin.webContents.send('wheel:show', { cx: WHEEL / 2, cy: WHEEL / 2, winX: wx, winY: wy, glass: snap?.at || 0 });
+      const zoom = Number(process.env.DS_ZOOM) || 1, size = Math.round(WHEEL * zoom);
+      const wx = x + Math.round((width - size) / 2), wy = y + Math.round((height - size) / 2);
+      wheelWin.setBounds({ x: wx, y: wy, width: size, height: size });
+      const geom = { cx: size / 2, cy: size / 2, winX: wx, winY: wy };
+      wheelWin.webContents.send('wheel:show', { ...geom, glass: snap?.at || 0, zoom });
+      wheelWin.webContents.send('wheel:geom', geom);
       wheelWin.showInactive(); shown = true;
-      setTimeout(() => wheelWin.webContents.executeJavaScript(`(() => { openWheel(wheel.cx, wheel.cy, 'image', 'tools'); updateHover(wheel.cx + 140 * Math.sin(wheel.step), wheel.cy - 140 * Math.cos(wheel.step)); })()`), 700);
+      if (process.env.DS_SHOT) setTimeout(() => wheelWin.webContents.capturePage().then(img => { fs.writeFileSync(process.env.DS_SHOT, img.toPNG()); app.exit(0); }), 2200);
+      setTimeout(() => wheelWin.webContents.executeJavaScript(`(() => { openWheel(wheel.cx, wheel.cy, 'image', 'tools'); updateHover(wheel.cx + 140 * wheel.zoom * Math.sin(wheel.step), wheel.cy - 140 * wheel.zoom * Math.cos(wheel.step)); })()`), 700);
       if (process.env.DS_PREVIEW === 'toast') { lastDrop = { x: x + width / 2, y: y + height / 2 + 330 }; setTimeout(() => showToast({ state: 'working', title: 'JPG', sub: 'İşleniyor…' }), 300); }
     }, 1200);
   });

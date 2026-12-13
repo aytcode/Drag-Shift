@@ -7,6 +7,8 @@ contextBridge.exposeInMainWorld('desktop', {
   rename: (path, newName) => ipcRenderer.invoke('rename', path, newName),
   openEditor: (path, tool) => ipcRenderer.send('editor', path, tool),
   hide: () => ipcRenderer.send('hide'),
+  expand: () => ipcRenderer.send('wheel-expand'),
+  onGeom: cb => ipcRenderer.on('wheel:geom', (_e, g) => cb(g)),
   close: () => ipcRenderer.send('close'),
   notify: (title, path) => ipcRenderer.send('notify', title, path),
   progress: state => ipcRenderer.send('progress', state),

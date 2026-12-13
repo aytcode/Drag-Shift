@@ -28,6 +28,10 @@ Tek tuş: **Shift** (macOS'ta da ⇧). Her dosya türünün tek bir çarkı var;
 | **ZIP** | Klasöre çıkar, İçerik listesi, Optimize et | **Dosya ›** |
 | **Her dosya** | | **Dosya ›** Uzantı değiştir, ZIP'le (birden fazla dosya → tek ZIP), Kopya, Hash (SHA-256/SHA-1), Base64 |
 
+**Shift**'e sürüklemeye başladıktan sonra bas: Explorer'da Shift basılıyken dosyaya tıklamak aradaki tüm dosyaları seçer (Windows'un kendi davranışı).
+
+Çarkın boyutu ekrana göre ayarlanır (küçük ekranlarda küçülür); tepsi menüsündeki **Çark boyutu** ile Küçük / Orta / Büyük seçilebilir. Az çekirdekli ya da az belleği olan bilgisayarlarda cam efekti kapanır ve animasyon kısalır.
+
 **Esc** çarkı kapatır. Çark yalnızca gerçekten dosya taşıyan bir sürüklemede görünür. Düzenleme araçları büyük bir pencerede açılır: solda önizleme, sağda ayarlar, altta **kopyayı kaydet**.
 
 Her şey bilgisayarda, internetsiz çalışır; hiçbir dosya yüklenmez. Arayüz Türkçe (tepsi menüsünden İngilizceye geçilebilir).

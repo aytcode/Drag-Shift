@@ -4,7 +4,7 @@
 
 Dosya yöneticisinde bir dosyayı sürüklerken **Shift**'e bas — imlecin altında bir çark açılır, dosyayı bir işlemin üstüne bırak. Sonuç orijinal dosyanın yanına kaydedilir; orijinal hiç değişmez. **Windows, macOS ve Linux** için.
 
-**▶ Canlı demo:** [aytcode.github.io/Drag-Shift](https://aytcode.github.io/Drag-Shift/) — tarayıcıda bir masaüstü: dosyayı sürükle, Shift'e bas, bırak.
+**▶ Canlı demo:** [dragshift.pages.dev](https://dragshift.pages.dev/) — tarayıcıda bir masaüstü: dosyayı sürükle, Shift'e bas, bırak.
 
 ## İndir
 
